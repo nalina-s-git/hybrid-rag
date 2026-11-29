@@ -10,7 +10,10 @@ pip install -r requirements.txt
 ```
 Mac/Linux: `source .venv/bin/activate`
 
-Add your `GEMINI_API_KEY` to the `.env` file.
+Create a `.env` file in the project folder:
+```
+GEMINI_API_KEY=your_key_here
+```
 
 ## Run
 ```
@@ -19,6 +22,20 @@ python main.py ask "your question"
 python main.py ask "your question" --mode naive
 ```
 The first run downloads the embedding and reranker models (internet required).
+
+## Web app
+```
+streamlit run app.py
+```
+
+### Answer with page citations
+![Answer with sources](screenshots/answer.png)
+
+### Source text behind an answer
+![Source chunk](screenshots/source.png)
+
+### Answer not found in the document
+![Not found](screenshots/not-found.png)
 
 ## Test
 ```
@@ -40,5 +57,5 @@ On 10 new questions, Hybrid + rerank scored 10/10 at rank 1 (Naive: 7/10).
 Limitations: small test set, single document, answer quality not measured.
 
 ## Next
-- FastAPI (`src/api`) and Streamlit UI
+- FastAPI (`src/api`)
 - Larger test set with more documents
